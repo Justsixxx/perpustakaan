@@ -1,0 +1,635 @@
+{
+  "info": {
+    "name": "Perpustakaan API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi\",\n  \"email\": \"budi@mail.test\",\n  \"password\": \"rahasia123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.data && j.data.token) pm.collectionVariables.set(\"token\", j.data.token);",
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@perpus.test\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Salah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@perpus.test\",\n  \"password\": \"salah\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buku",
+      "item": [
+        {
+          "name": "List Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/buku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cari Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/buku?q=svelte",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "svelte"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Buku",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/buku/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Buku",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"Belajar TypeORM\",\n  \"penulis\": \"D. Penulis\",\n  \"isbn\": \"978-1-2345-681-9\",\n  \"stok\": 4\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/buku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Buku Tanpa Penulis (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"X\",\n  \"isbn\": \"12345\",\n  \"stok\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/buku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Buku Tanpa Token (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"X\",\n  \"penulis\": \"Y\",\n  \"isbn\": \"12345\",\n  \"stok\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/buku",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Buku",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stok\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/buku/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus Buku",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/buku/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "buku",
+                "4"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anggota",
+      "item": [
+        {
+          "name": "List Anggota",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/anggota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anggota"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Anggota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Siti\",\n  \"email\": \"siti@mail.test\",\n  \"password\": \"rahasia123\",\n  \"role\": \"anggota\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/anggota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anggota"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah Anggota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Siti Aminah\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/anggota/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anggota",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus Anggota",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/anggota/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anggota",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Peminjaman",
+      "item": [
+        {
+          "name": "List Peminjaman",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/peminjaman",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "peminjaman"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pinjam Buku",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anggotaId\": 1,\n  \"bukuId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/peminjaman",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "peminjaman"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kembalikan Buku",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/peminjaman/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "peminjaman",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kembalikan Lagi (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/peminjaman/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "peminjaman",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus Peminjaman",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/peminjaman/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "peminjaman",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
